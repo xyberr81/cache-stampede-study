@@ -1,0 +1,18 @@
+{
+  "name": "cache-stampede-study",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible benchmark comparing plain cache-aside vs Redis distributed lock (SET NX PX) under hot-key expiry stampede.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "measure": "node src/measure.mjs",
+    "demo": "node src/measure.mjs --runs 1 --demo"
+  },
+  "dependencies": {
+    "pg": "^8.13.1",
+    "redis": "^4.7.0"
+  }
+}

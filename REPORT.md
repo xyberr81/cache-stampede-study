@@ -65,34 +65,31 @@ Run 6 is the outlier (`p95` 746.68 ms). Its servers finished every request in ab
 
 ## 4. Recommendation and When Not to Use It
 
-**Use a Redis distributed lock (`SET NX PX` + Lua unlock) when:**
-1. Multiple app instances share one Redis cache,
-2. Hot keys receive bursts of concurrent requests at expiry, and
-3. The underlying DB query is expensive enough that simultaneous misses would saturate the DB pool or CPU. Keep `PX` tight (just above worst-case query time, our own rule of thumb: 2–3× the expected query time) so a crashed worker cannot stall traffic for tens of seconds.
+**Use the Redis lock** when many app servers share one Redis, a hot key gets bursts of requests at expiry, and the query is expensive enough for simultaneous misses to queue. Set `PX` just above the slowest expected query: it is how long everyone waits if the lock holder dies.
 
-**Do NOT use a Redis distributed lock when:**
-- **You run a single app server:** an in-process singleflight map (coalescing concurrent `Promise`s per key) cuts DB load to 1 without extra Redis round-trips, Lua scripts, or distributed crash stalls.
-- **Queries are cheap or keys are rarely concurrent:** paying +3 Redis commands on every miss and maintaining lock TTL tuning adds complexity for little gain.
-- **Stale reads are acceptable:** serving stale cached data while refreshing asynchronously (stale-while-revalidate) or Probabilistic Early Expiration (XFetch) avoids blocking followers even when a refresh hangs.
+**Do not use it when:**
+- **You run one or a few servers.** Coalescing concurrent misses in each process costs one query per server and no extra Redis commands.
+- **The query is cheap or misses rarely overlap.** Every miss pays 3 more Redis commands for little gain.
+- **Slightly stale data is acceptable.** Serving the old value while refreshing in the background makes nobody wait, even if the refresh fails.
 
-We measured only the Redis lock. The advice on in-process coalescing and stale reads follows from how those techniques work, not from our numbers.
+We measured only the Redis lock. The alternatives above follow from how they work, not from our numbers.
 
 ## 5. Limits of This Measurement
 
-1. **Loopback networking:** App servers, Redis, and PostgreSQL ran on one host (`127.0.0.1`). Over a real VPC/cloud network (1–3 ms RTT), the 3 extra Redis commands on an uncontended miss would add roughly 3–9 ms (3 commands × RTT), and each follower poll adds another RTT.
-2. **Single Redis instance:** We tested the single-instance pattern documented by Redis [7]. Redis failover or multi-node Redlock adds consensus latency and clock-drift failure modes not measured here.
-3. **Synthetic synchronized burst & fixed polling:** All 50 requests arrived simultaneously (`Promise.all`) and followers polled on a fixed `10 ms` sleep. Real traffic arrives staggered, and Redis Pub/Sub notifications could shave ~5–10 ms off follower wait latency at the cost of extra subscription complexity.
-4. **Unindexed query:** `order_items` has no index on `product_id`, so every miss scans the table. A cheaper query shrinks the latency gain; the query count (50 vs 1) stays.
-5. **Hardware-dependent milliseconds:** While query counts (`50` vs `1`) and burst hit rate (`0%` vs `98%`) should not depend on the machine, absolute `ms` latencies scale with CPU speed on another host.
+1. **One machine.** Servers, Redis, PostgreSQL and the load generator shared one host. With 1–3 ms of network round trip, the 3 extra commands would add roughly 3–9 ms per lone miss, and every poll adds a round trip.
+2. **One Redis instance.** Failover and multi-node Redlock were not tested.
+3. **Synchronized burst, fixed 10 ms polling.** Real requests arrive spread out, and another polling interval changes the followers' latency.
+4. **Unindexed query.** `order_items` has no index on `product_id`, so every miss scans the table. A cheaper query shrinks the latency gain; the query count (50 vs 1) stays.
+5. **Milliseconds depend on the hardware.** The query counts should not.
 
 ## 6. Sources (read 2026-12-20; source 7 read again 2026-12-23)
 
-1. PostgreSQL Global Development Group, *PostgreSQL 17.0 Release Notes* (released 2024-09-26): https://www.postgresql.org/docs/17/release-17.html
-2. PostgreSQL Global Development Group, *PostgreSQL 17.11 Release Notes* (released 2026-08-13): https://www.postgresql.org/docs/17/release-17-11.html
-3. Redis GitHub Releases, *Redis 7.4.0* (released 2024-07-29): https://github.com/redis/redis/releases/tag/7.4.0
-4. Redis GitHub Releases, *Redis 7.4.11* (released 2026-08-17): https://github.com/redis/redis/releases/tag/7.4.11
-5. node-postgres (`pg`) Documentation, *Pool API (`max` default = 10)*: https://node-postgres.com/apis/pool
-6. Redis Official Documentation, *`SET` command (`NX`, `PX` added in Redis 2.6.12)*: https://redis.io/docs/latest/commands/set/
-7. Redis Official Documentation, *Distributed Locks with Redis (single-instance `SET ... NX PX` and safe Lua unlock; since Redis 8.4 `DELEX key IFEQ value` replaces the script, and we run 7.4)*: https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/
-8. Redis Official Documentation, *`EVAL` command (atomic Lua execution)*: https://redis.io/docs/latest/commands/eval/
-9. PostgreSQL 17 Documentation, *`pg_stat_statements`*: https://www.postgresql.org/docs/17/pgstatstatements.html
+1. PostgreSQL 17.0 release notes (2024-09-26): https://www.postgresql.org/docs/17/release-17.html
+2. PostgreSQL 17.11 release notes (2026-08-13): https://www.postgresql.org/docs/17/release-17-11.html
+3. Redis 7.4.0 release (2024-07-29): https://github.com/redis/redis/releases/tag/7.4.0
+4. Redis 7.4.11 release (2026-08-17): https://github.com/redis/redis/releases/tag/7.4.11
+5. node-postgres, Pool (`max` defaults to 10): https://node-postgres.com/apis/pool
+6. Redis `SET` (`NX`, `PX`): https://redis.io/docs/latest/commands/set/
+7. Redis distributed locks (since Redis 8.4, `DELEX key IFEQ value` replaces the Lua script; we run 7.4): https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/
+8. Redis `EVAL`: https://redis.io/docs/latest/commands/eval/
+9. PostgreSQL 17 `pg_stat_statements`: https://www.postgresql.org/docs/17/pgstatstatements.html

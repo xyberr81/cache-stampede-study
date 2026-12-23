@@ -3,22 +3,24 @@ Node v26.9.0 | Redis 7.4.11 | PostgreSQL 17.11 on x86_64-pc-linux-musl
 CPU: AMD Ryzen 7 6800H with Radeon Graphics (16 threads) | RAM: 14.8 GB
 Setup: 2 Node app instances, 10 total PG pool conns, 400,000 order_items rows, 50 concurrent requests, 7 runs
 
-Run 1/7 [order: baseline -> lock] | baseline: 50 DB queries, hit 0%, p50 84.35 ms, p95 152.53 ms | lock: 1 DB queries, hit 98%, p50 32.25 ms, p95 35.79 ms | crash(500ms): p95 529.23 ms
-Run 2/7 [order: lock -> baseline] | baseline: 50 DB queries, hit 0%, p50 92.35 ms, p95 142.36 ms | lock: 1 DB queries, hit 98%, p50 30.32 ms, p95 32.96 ms | crash(500ms): p95 529.19 ms
-Run 3/7 [order: baseline -> lock] | baseline: 50 DB queries, hit 0%, p50 77.58 ms, p95 130.01 ms | lock: 1 DB queries, hit 98%, p50 27.39 ms, p95 30.58 ms | crash(500ms): p95 531.02 ms
-Run 4/7 [order: lock -> baseline] | baseline: 50 DB queries, hit 0%, p50 81.21 ms, p95 133.5 ms | lock: 1 DB queries, hit 98%, p50 27.91 ms, p95 29.66 ms | crash(500ms): p95 524.51 ms
-Run 5/7 [order: baseline -> lock] | baseline: 50 DB queries, hit 0%, p50 85.92 ms, p95 141.97 ms | lock: 1 DB queries, hit 98%, p50 27.52 ms, p95 29.41 ms | crash(500ms): p95 535.03 ms
-Run 6/7 [order: lock -> baseline] | baseline: 50 DB queries, hit 0%, p50 73.04 ms, p95 128.45 ms | lock: 1 DB queries, hit 98%, p50 27.36 ms, p95 29.61 ms | crash(500ms): p95 536.62 ms
-Run 7/7 [order: baseline -> lock] | baseline: 50 DB queries, hit 0%, p50 69.46 ms, p95 128.61 ms | lock: 1 DB queries, hit 98%, p50 28.35 ms, p95 29.99 ms | crash(500ms): p95 530.69 ms
+Hot key expires, 50 requests at once (p95 in ms)
+                         NO LOCK            REDIS LOCK      HOLDER DIES
+run  order           queries       p95    queries       p95         p95
+1/7  baseline first       50    135.71          1     30.86      533.44
+2/7  lock first           50    179.71          1     29.31      527.44
+3/7  baseline first       50    165.17          1     30.56      530.94
+4/7  lock first           50    135.86          1     27.79      530.89
+5/7  baseline first       50    152.08          1     28.14      533.79
+6/7  lock first           50    132.30          1     27.14      746.68
+7/7  baseline first       50    131.96          1     27.21      534.23
 
-=== Summary across 7 runs (median, min–max spread) ===
-1) Single uncontended cache miss (1 request):
-   baseline   : 15.66 ms (14.43–17.91) | Redis ops: 2
-   redis-lock : 16.02 ms (15.77–17.03) | Redis ops: 5
+Median of 7 runs (min-max)
+              queries      p50 ms                    p95 ms
+no lock       50 (50-50)   84.22 (79.36-106.38)      135.86 (131.96-179.71)
+redis lock    1 (1-1)      26.50 (25.12-28.53)       28.14 (27.14-30.86)
+holder dies   1 (1-1)      529.72 (523.53-532.92)    533.44 (527.44-746.68)
+holder dies: lock TTL 500 ms, HTTP errors 0
 
-2) Hot-key expiry stampede (50 concurrent requests across 2 app servers):
-   baseline   : DB queries 50 (50–50) | hit rate 0% (0–0) | first-DB 27.22 ms (24.51–29.59) | p50 81.21 ms (69.46–92.35) | p95 133.5 ms (128.45–152.53)
-   redis-lock : DB queries 1 (1–1) | hit rate 98% (98–98) | first-DB 19.21 ms (18.62–22.05) | p50 27.91 ms (27.36–32.25) | p95 29.99 ms (29.41–35.79)
-
-3) Failure mode — lock holder crashes (lock TTL = 500 ms, 50 concurrent requests):
-   crash-stall: DB queries 1 (1–1) | p50 527.97 ms (522.5–533.97) | p95 530.69 ms (524.51–536.62) | errors: 0
+One request alone on an expired key
+no lock       2 Redis commands   14.62 (12.93-20.87) ms
+redis lock    5 Redis commands   15.32 (14.24-16.65) ms

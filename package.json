@@ -9,7 +9,7 @@
   },
   "scripts": {
     "measure": "node src/measure.mjs",
-    "demo": "node src/measure.mjs --runs 1 --demo"
+    "demo": "node src/measure.mjs --demo"
   },
   "dependencies": {
     "pg": "^8.13.1",

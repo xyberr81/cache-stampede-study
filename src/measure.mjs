@@ -1,3 +1,5 @@
+import { fork } from 'node:child_process';
+import { once } from 'node:events';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,7 +15,7 @@ import {
   resetPgStats,
 } from './db.mjs';
 import { cacheKey, lockKey } from './cache.mjs';
-import { REDIS_URL, startAppInstance } from './server.mjs';
+import { REDIS_URL } from './server.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -79,6 +81,24 @@ function stats(values) {
   };
 }
 
+// One OS process per app server, as in a real deployment.
+async function forkAppServer(options) {
+  const child = fork(path.join(__dirname, 'server-process.mjs'), [JSON.stringify(options)]);
+  const exited = once(child, 'exit');
+  await Promise.race([
+    once(child, 'message'),
+    exited.then(([code]) => {
+      throw new Error(`${options.instanceId} exited with code ${code} before it was ready`);
+    }),
+  ]);
+  return {
+    async close() {
+      if (child.connected) child.send('stop');
+      await exited;
+    },
+  };
+}
+
 async function fetchProduct(port, mode, extraQuery = '') {
   const start = performance.now();
   const res = await fetch(
@@ -125,12 +145,12 @@ async function runSingleMiss(mode, adminRedis, adminPool) {
 async function runStampede(mode, adminRedis, adminPool) {
   await prepareExpiredKey(adminRedis, adminPool);
 
+  const wallStart = performance.now();
   const reqs = Array.from({ length: CONFIG.concurrency }, (_, i) => {
     const port = CONFIG.ports[i % CONFIG.ports.length];
     return fetchProduct(port, mode);
   });
 
-  const wallStart = performance.now();
   const responses = await Promise.all(reqs);
   const wallMs = Number((performance.now() - wallStart).toFixed(2));
   const dbQueriesPg = await readPgQueryCalls(adminPool);
@@ -194,18 +214,23 @@ async function runCrashStall(adminRedis, adminPool) {
     PX: CONFIG.crashLockTtlMs,
   });
 
+  const wallStart = performance.now();
   const reqs = Array.from({ length: CONFIG.concurrency }, (_, i) => {
     const port = CONFIG.ports[i % CONFIG.ports.length];
     return fetchProduct(port, 'lock', `&lockTtlMs=${CONFIG.crashLockTtlMs}`);
   });
 
-  const wallStart = performance.now();
   const responses = await Promise.all(reqs);
   const wallMs = Number((performance.now() - wallStart).toFixed(2));
   const dbQueriesPg = await readPgQueryCalls(adminPool);
 
   const latencies = responses.map((r) => r.clientMs);
   const dbQueriesApp = responses.reduce((sum, r) => sum + r.dbQueries, 0);
+  if (dbQueriesApp !== dbQueriesPg) {
+    throw new Error(
+      `DB query count mismatch in crash run: app=${dbQueriesApp} vs pg_stat_statements=${dbQueriesPg}`
+    );
+  }
   const errors = responses.filter((r) => r.status !== 200 || !r.data?.order_count).length;
 
   return {
@@ -270,7 +295,7 @@ async function main() {
 
     for (let i = 0; i < CONFIG.appInstances; i++) {
       instances.push(
-        await startAppInstance({
+        await forkAppServer({
           instanceId: `app-${i + 1}`,
           port: CONFIG.ports[i],
           config: CONFIG,
@@ -306,6 +331,11 @@ async function main() {
     await runStampede('baseline', adminRedis, adminPool);
     await runStampede('lock', adminRedis, adminPool);
 
+    const ms = (v, width, digits = 2) => v.toFixed(digits).padStart(width);
+    log('Hot key expires, 50 requests at once (p95 in ms)'.replace('50', CONFIG.concurrency));
+    log('                         NO LOCK            REDIS LOCK      HOLDER DIES');
+    log('run  order           queries       p95    queries       p95         p95');
+
     const runs = [];
     for (let i = 1; i <= CONFIG.runs; i++) {
       const order = i % 2 === 1 ? ['baseline', 'lock'] : ['lock', 'baseline'];
@@ -335,10 +365,15 @@ async function main() {
       }
 
       log(
-        `Run ${i}/${CONFIG.runs} [order: ${order.join(' -> ')}] | ` +
-          `baseline: ${stampede.baseline.dbQueriesPg} DB queries, hit ${stampede.baseline.cacheHitRatePct}%, p50 ${stampede.baseline.p50Ms} ms, p95 ${stampede.baseline.p95Ms} ms | ` +
-          `lock: ${stampede.lock.dbQueriesPg} DB queries, hit ${stampede.lock.cacheHitRatePct}%, p50 ${stampede.lock.p50Ms} ms, p95 ${stampede.lock.p95Ms} ms | ` +
-          `crash(${CONFIG.crashLockTtlMs}ms): p95 ${crashStall.p95Ms} ms`
+        [
+          `${i}/${CONFIG.runs}`.padEnd(5),
+          `${order[0]} first`.padEnd(16),
+          ms(stampede.baseline.dbQueriesPg, 7, 0),
+          ms(stampede.baseline.p95Ms, 10),
+          ms(stampede.lock.dbQueriesPg, 11, 0),
+          ms(stampede.lock.p95Ms, 10),
+          ms(crashStall.p95Ms, 12),
+        ].join('')
       );
     }
 
@@ -389,29 +424,27 @@ async function main() {
       },
     };
 
-    const fmt = (s, unit = '') => `${s.median}${unit} (${s.min}–${s.max})`;
+    const fmt = (s, digits = 2) =>
+      `${s.median.toFixed(digits)} (${s.min.toFixed(digits)}-${s.max.toFixed(digits)})`;
+    const row = (label, queries, p50, p95) =>
+      log(label.padEnd(14) + queries.padEnd(13) + p50.padEnd(26) + p95);
+    const { baseline, lock } = summary.stampede;
+    const crash = summary.crashStall;
     log('');
-    log(`=== Summary across ${CONFIG.runs} runs (median, min–max spread) ===`);
-    log('1) Single uncontended cache miss (1 request):');
-    log(
-      `   baseline   : ${fmt(summary.singleMiss.baseline.latencyMs, ' ms')} | Redis ops: ${summary.singleMiss.baseline.redisOps.median}`
-    );
-    log(
-      `   redis-lock : ${fmt(summary.singleMiss.lock.latencyMs, ' ms')} | Redis ops: ${summary.singleMiss.lock.redisOps.median}`
-    );
+    log(`Median of ${CONFIG.runs} runs (min-max)`);
+    row('', 'queries', 'p50 ms', 'p95 ms');
+    row('no lock', fmt(baseline.dbQueriesPg, 0), fmt(baseline.p50Ms), fmt(baseline.p95Ms));
+    row('redis lock', fmt(lock.dbQueriesPg, 0), fmt(lock.p50Ms), fmt(lock.p95Ms));
+    row('holder dies', fmt(crash.dbQueriesPg, 0), fmt(crash.p50Ms), fmt(crash.p95Ms));
+    log(`holder dies: lock TTL ${CONFIG.crashLockTtlMs} ms, HTTP errors ${crash.errors}`);
     log('');
-    log(`2) Hot-key expiry stampede (${CONFIG.concurrency} concurrent requests across 2 app servers):`);
-    log(
-      `   baseline   : DB queries ${fmt(summary.stampede.baseline.dbQueriesPg)} | hit rate ${fmt(summary.stampede.baseline.cacheHitRatePct, '%')} | first-DB ${fmt(summary.stampede.baseline.firstDbRequestMs, ' ms')} | p50 ${fmt(summary.stampede.baseline.p50Ms, ' ms')} | p95 ${fmt(summary.stampede.baseline.p95Ms, ' ms')}`
-    );
-    log(
-      `   redis-lock : DB queries ${fmt(summary.stampede.lock.dbQueriesPg)} | hit rate ${fmt(summary.stampede.lock.cacheHitRatePct, '%')} | first-DB ${fmt(summary.stampede.lock.firstDbRequestMs, ' ms')} | p50 ${fmt(summary.stampede.lock.p50Ms, ' ms')} | p95 ${fmt(summary.stampede.lock.p95Ms, ' ms')}`
-    );
-    log('');
-    log(`3) Failure mode — lock holder crashes (lock TTL = ${CONFIG.crashLockTtlMs} ms, ${CONFIG.concurrency} concurrent requests):`);
-    log(
-      `   crash-stall: DB queries ${fmt(summary.crashStall.dbQueriesPg)} | p50 ${fmt(summary.crashStall.p50Ms, ' ms')} | p95 ${fmt(summary.crashStall.p95Ms, ' ms')} | errors: ${summary.crashStall.errors}`
-    );
+    log('One request alone on an expired key');
+    for (const [label, m] of [
+      ['no lock', summary.singleMiss.baseline],
+      ['redis lock', summary.singleMiss.lock],
+    ]) {
+      log(`${label.padEnd(14)}${m.redisOps.median} Redis commands   ${fmt(m.latencyMs)} ms`);
+    }
 
     if (!DEMO_MODE) {
       await fs.writeFile(

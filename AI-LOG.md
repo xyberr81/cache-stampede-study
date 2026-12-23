@@ -44,20 +44,20 @@
 
 **Rejected:** Artificial `pg_sleep()` delays in the SQL query (would not create real PostgreSQL CPU contention during a stampede); replaced with a real `COUNT/SUM/AVG` aggregation over 400,000 deterministic rows in `order_items`.
 
-**By hand:** No file edits. Reviewed the benchmark design and results.
+**By hand:** No file edits.
 
 ---
 
 ## 2026-12-20 — Designing the talk outline, slides, and recording (Seminar)
 
-**Tool:** Antigravity (Gemini), following `$tech-presentation-design`
+**Tool:** Antigravity (Gemini) for the outline and an unfinished first deck, then Claude Code (Opus 5.6), both following my `tech-presentation-design` skill
 
-**Asked for:** Build a slide outline, HTML/SVG deck, `slides.pdf`, and 3-speaker Vietnamese script (≤ 8 minutes) grounded in `results/summary.json`.
+**Asked for:** Slides, `slides.pdf` and a 3-speaker Vietnamese script (at most 8 minutes) built from `results/`. After the model change I told Claude it could use its own ideas.
 
-**Kept:** TODO(student): update after reviewing the slide outline, rendered slides, and recording the talk.
+**Kept:** TODO(student): what you kept after reviewing the 15-slide deck.
 
-**Changed:** TODO(student): list any wording, diagram, or slide-order edits requested during outline/deck review.
+**Changed:** Claude checked the measurement before the slides and found errors from the earlier session. The "two servers" were two listeners inside one Node process, shared with the load generator, which contradicted the slide saying they cannot see each other's RAM; each now runs in its own process. `REPORT.md` gave Linux 6.18.18 while the logs say 7.3.7, and 40,000 hot rows while the table has 44,000. The Docker image tags were not pinned. All 7 runs were measured again and every number replaced (p95 is now 135.86 to 28.14 ms).
 
-**Rejected:** TODO(student): list any slides or claims cut during review.
+**Rejected:** Claude dropped the first 12-slide deck: text ran out of its boxes, slides were cut off at the edge and the script was 8:06. It also kept run 6's 746.68 ms outlier and explained it in `REPORT.md` instead of re-running until it disappeared. TODO(student): anything you cut during review.
 
-**By hand:** TODO(student): recording the 3-speaker talk, pushing the public GitHub repo, and filing the red-team issue.
+**By hand:** No file edits. TODO(student): recording the talk, pushing the repo, filing the red-team issue.

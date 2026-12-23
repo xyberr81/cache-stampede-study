@@ -1,0 +1,10 @@
+const deck=document.getElementById('deck'),sl=[...document.querySelectorAll('.slide')],cnt=document.getElementById('counter');let i=0,pw=null,t0=Date.now();
+const fit=()=>deck.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1920,innerHeight/1080)})`;fit();addEventListener('resize',fit);
+const frags=()=>[...sl[i].querySelectorAll('.frag')];
+function presenter(){if(!pw||pw.closed)return;const n=sl[i+1];pw.document.body.innerHTML=`<div style="font:20px sans-serif;color:#555"><b id=clk></b> · ${i+1}/${sl.length} · ${sl[i].dataset.t} giây · tiếp: ${n?n.querySelector('h1').textContent:'hết'}</div><h2></h2><div id=n style="white-space:pre-line"></div>`;pw.document.querySelector('h2').textContent=sl[i].querySelector('h1').textContent;pw.document.getElementById('n').textContent=sl[i].querySelector('.notes').textContent}
+setInterval(()=>{const c=pw&&!pw.closed&&pw.document.getElementById('clk');if(c){const s=(Date.now()-t0)/1000|0;c.textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`}},500);
+function show(k,all){i=Math.max(0,Math.min(sl.length-1,k));sl.forEach((x,j)=>x.classList.toggle('active',j===i));frags().forEach(f=>f.classList.toggle('on',!!all));cnt.textContent=`${i+1} / ${sl.length}`;history.replaceState(null,'','#'+(i+1));presenter()}
+function next(){const f=frags().find(x=>!x.classList.contains('on'));if(f)f.classList.add('on');else if(i<sl.length-1)show(i+1)}
+function prev(){const f=frags().findLast(x=>x.classList.contains('on'));if(f)f.classList.remove('on');else if(i)show(i-1,true)}
+function key(e){const k=e.key;if(['ArrowRight',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}else if(k==='Home')show(0);else if(k==='End')show(sl.length-1);else if(k==='f')document.documentElement.requestFullscreen?.();else if(k==='s'){t0=Date.now();pw=open('','notes','width=900,height=700');if(pw){pw.document.title='Ghi chú';pw.document.body.style.cssText='font:30px/1.5 sans-serif;padding:24px';pw.onkeydown=key;presenter()}}}
+addEventListener('keydown',key);show((parseInt(location.hash.slice(1))||1)-1);

@@ -69,6 +69,7 @@ export async function startAppInstance({ instanceId, port, config }) {
     instanceId,
     port,
     async close() {
+      server.closeAllConnections();
       await new Promise((resolve) => server.close(resolve));
       await redis.quit();
       await pool.end();

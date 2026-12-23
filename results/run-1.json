@@ -1,6 +1,6 @@
 {
   "env": {
-    "timestamp": "2026-12-20T09:42:24.187Z",
+    "timestamp": "2026-12-23T02:41:49.915Z",
     "node": "v26.9.0",
     "packages": {
       "pg": "8.23.1",
@@ -39,8 +39,8 @@
   "singleMiss": {
     "baseline": {
       "mode": "baseline",
-      "latencyMs": 17.91,
-      "serverMs": 16.491,
+      "latencyMs": 15.97,
+      "serverMs": 14.627,
       "source": "db-miss",
       "dbQueriesApp": 1,
       "dbQueriesPg": 1,
@@ -49,8 +49,8 @@
     },
     "lock": {
       "mode": "lock",
-      "latencyMs": 15.77,
-      "serverMs": 14.81,
+      "latencyMs": 16.65,
+      "serverMs": 15.707,
       "source": "db-lock-winner",
       "dbQueriesApp": 1,
       "dbQueriesPg": 1,
@@ -66,12 +66,12 @@
       "dbQueriesPg": 50,
       "cacheHits": 0,
       "cacheHitRatePct": 0,
-      "firstDbRequestMs": 29.59,
-      "p50Ms": 84.35,
-      "p95Ms": 152.53,
-      "maxMs": 159.04,
-      "minMs": 29.59,
-      "wallMs": 159.01,
+      "firstDbRequestMs": 28.71,
+      "p50Ms": 79.57,
+      "p95Ms": 135.71,
+      "maxMs": 139.15,
+      "minMs": 28.71,
+      "wallMs": 142.55,
       "errors": 0,
       "payloadConsistent": true,
       "sourcesBreakdown": {
@@ -86,8 +86,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 30.18,
-          "serverMs": 25.779
+          "clientMs": 31.89,
+          "serverMs": 27.688
         },
         {
           "reqId": 2,
@@ -97,8 +97,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 40.05,
-          "serverMs": 35.427
+          "clientMs": 28.75,
+          "serverMs": 24.483
         },
         {
           "reqId": 3,
@@ -108,8 +108,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 29.59,
-          "serverMs": 25.41
+          "clientMs": 32.19,
+          "serverMs": 27.868
         },
         {
           "reqId": 4,
@@ -119,8 +119,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 35.43,
-          "serverMs": 30.109
+          "clientMs": 31.07,
+          "serverMs": 26.783
         },
         {
           "reqId": 5,
@@ -130,8 +130,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 30.11,
-          "serverMs": 25.577
+          "clientMs": 31.62,
+          "serverMs": 27.513
         },
         {
           "reqId": 6,
@@ -141,8 +141,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 39.37,
-          "serverMs": 35.005
+          "clientMs": 28.71,
+          "serverMs": 24.702
         },
         {
           "reqId": 7,
@@ -152,8 +152,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 35.64,
-          "serverMs": 30.331
+          "clientMs": 32.81,
+          "serverMs": 28.601
         },
         {
           "reqId": 8,
@@ -163,8 +163,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 39.53,
-          "serverMs": 35.068
+          "clientMs": 32.97,
+          "serverMs": 29.17
         },
         {
           "reqId": 9,
@@ -174,8 +174,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 35.81,
-          "serverMs": 30.324
+          "clientMs": 31.43,
+          "serverMs": 27.616
         },
         {
           "reqId": 10,
@@ -185,8 +185,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 40.16,
-          "serverMs": 36.456
+          "clientMs": 35.42,
+          "serverMs": 31.494
         },
         {
           "reqId": 11,
@@ -196,8 +196,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 52.84,
-          "serverMs": 48.813
+          "clientMs": 53.6,
+          "serverMs": 50.214
         },
         {
           "reqId": 12,
@@ -207,8 +207,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 55.95,
-          "serverMs": 51.811
+          "clientMs": 49.33,
+          "serverMs": 45.445
         },
         {
           "reqId": 13,
@@ -218,8 +218,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 56.29,
-          "serverMs": 52.002
+          "clientMs": 51.19,
+          "serverMs": 47.455
         },
         {
           "reqId": 14,
@@ -229,8 +229,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 62.37,
-          "serverMs": 58.768
+          "clientMs": 48.94,
+          "serverMs": 45.264
         },
         {
           "reqId": 15,
@@ -240,8 +240,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 52.43,
-          "serverMs": 48.605
+          "clientMs": 66.14,
+          "serverMs": 62.756
         },
         {
           "reqId": 16,
@@ -251,8 +251,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 73.44,
-          "serverMs": 68.89
+          "clientMs": 51.33,
+          "serverMs": 47.35
         },
         {
           "reqId": 17,
@@ -262,8 +262,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 56.39,
-          "serverMs": 51.964
+          "clientMs": 55.64,
+          "serverMs": 51.971
         },
         {
           "reqId": 18,
@@ -273,8 +273,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 73.79,
-          "serverMs": 70.276
+          "clientMs": 63.16,
+          "serverMs": 59.566
         },
         {
           "reqId": 19,
@@ -284,8 +284,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 61.69,
-          "serverMs": 57.858
+          "clientMs": 52.55,
+          "serverMs": 48.688
         },
         {
           "reqId": 20,
@@ -295,8 +295,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 73.03,
-          "serverMs": 68.58
+          "clientMs": 65.54,
+          "serverMs": 61.316
         },
         {
           "reqId": 21,
@@ -306,8 +306,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 77.23,
-          "serverMs": 73.241
+          "clientMs": 79.88,
+          "serverMs": 75.789
         },
         {
           "reqId": 22,
@@ -317,8 +317,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 84.35,
-          "serverMs": 80.321
+          "clientMs": 72.32,
+          "serverMs": 68.159
         },
         {
           "reqId": 23,
@@ -328,8 +328,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 76.92,
-          "serverMs": 73.082
+          "clientMs": 79.57,
+          "serverMs": 74.975
         },
         {
           "reqId": 24,
@@ -339,8 +339,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 100.77,
-          "serverMs": 95.979
+          "clientMs": 72.77,
+          "serverMs": 68.374
         },
         {
           "reqId": 25,
@@ -350,8 +350,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 82.39,
-          "serverMs": 76.443
+          "clientMs": 78.77,
+          "serverMs": 74.799
         },
         {
           "reqId": 26,
@@ -361,8 +361,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 101.22,
-          "serverMs": 96.792
+          "clientMs": 72.42,
+          "serverMs": 68.201
         },
         {
           "reqId": 27,
@@ -372,8 +372,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 83.84,
-          "serverMs": 79.973
+          "clientMs": 88.79,
+          "serverMs": 84.429
         },
         {
           "reqId": 28,
@@ -383,8 +383,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 101.73,
-          "serverMs": 96.832
+          "clientMs": 98.73,
+          "serverMs": 90.506
         },
         {
           "reqId": 29,
@@ -394,8 +394,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 94.11,
-          "serverMs": 90.368
+          "clientMs": 103.59,
+          "serverMs": 92.782
         },
         {
           "reqId": 30,
@@ -405,8 +405,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 107.93,
-          "serverMs": 104.235
+          "clientMs": 103.89,
+          "serverMs": 99.189
         },
         {
           "reqId": 31,
@@ -416,8 +416,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 104.01,
-          "serverMs": 98.836
+          "clientMs": 105.27,
+          "serverMs": 101.461
         },
         {
           "reqId": 32,
@@ -427,8 +427,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 110.77,
-          "serverMs": 107.108
+          "clientMs": 104.95,
+          "serverMs": 100.243
         },
         {
           "reqId": 33,
@@ -438,8 +438,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 103.59,
-          "serverMs": 98.661
+          "clientMs": 107.23,
+          "serverMs": 103.159
         },
         {
           "reqId": 34,
@@ -449,8 +449,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 132.65,
-          "serverMs": 128.24
+          "clientMs": 103.92,
+          "serverMs": 99.283
         },
         {
           "reqId": 35,
@@ -460,8 +460,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 105.76,
-          "serverMs": 102.214
+          "clientMs": 112.27,
+          "serverMs": 107.957
         },
         {
           "reqId": 36,
@@ -471,8 +471,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 128.69,
-          "serverMs": 124.158
+          "clientMs": 104.1,
+          "serverMs": 99.304
         },
         {
           "reqId": 37,
@@ -482,8 +482,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 111.76,
-          "serverMs": 108.387
+          "clientMs": 111.86,
+          "serverMs": 107.797
         },
         {
           "reqId": 38,
@@ -493,8 +493,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 133.94,
-          "serverMs": 130.602
+          "clientMs": 123.86,
+          "serverMs": 120.012
         },
         {
           "reqId": 39,
@@ -504,8 +504,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 121.12,
-          "serverMs": 116.355
+          "clientMs": 117.63,
+          "serverMs": 113.694
         },
         {
           "reqId": 40,
@@ -515,8 +515,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 141.97,
-          "serverMs": 138.619
+          "clientMs": 119.33,
+          "serverMs": 115.692
         },
         {
           "reqId": 41,
@@ -526,8 +526,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 136.79,
-          "serverMs": 133.216
+          "clientMs": 134.12,
+          "serverMs": 130.704
         },
         {
           "reqId": 42,
@@ -537,8 +537,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 140.46,
-          "serverMs": 136.943
+          "clientMs": 121.42,
+          "serverMs": 117.596
         },
         {
           "reqId": 43,
@@ -548,8 +548,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 134.4,
-          "serverMs": 131.131
+          "clientMs": 131.97,
+          "serverMs": 128.436
         },
         {
           "reqId": 44,
@@ -559,8 +559,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 152.37,
-          "serverMs": 148.826
+          "clientMs": 127.31,
+          "serverMs": 122.612
         },
         {
           "reqId": 45,
@@ -570,8 +570,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 133.16,
-          "serverMs": 129.564
+          "clientMs": 133.45,
+          "serverMs": 129.938
         },
         {
           "reqId": 46,
@@ -581,8 +581,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 152.53,
-          "serverMs": 148.882
+          "clientMs": 130.43,
+          "serverMs": 126.868
         },
         {
           "reqId": 47,
@@ -592,8 +592,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 141.14,
-          "serverMs": 137.654
+          "clientMs": 135.5,
+          "serverMs": 132.186
         },
         {
           "reqId": 48,
@@ -603,8 +603,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 154.18,
-          "serverMs": 151.111
+          "clientMs": 137.58,
+          "serverMs": 134.417
         },
         {
           "reqId": 49,
@@ -614,8 +614,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 143.63,
-          "serverMs": 140.251
+          "clientMs": 135.71,
+          "serverMs": 132.441
         },
         {
           "reqId": 50,
@@ -625,8 +625,8 @@
           "dbQueries": 1,
           "redisOps": 2,
           "polls": 0,
-          "clientMs": 159.04,
-          "serverMs": 155.677
+          "clientMs": 139.15,
+          "serverMs": 136.072
         }
       ]
     },
@@ -637,40 +637,40 @@
       "dbQueriesPg": 1,
       "cacheHits": 49,
       "cacheHitRatePct": 98,
-      "firstDbRequestMs": 22.05,
-      "p50Ms": 32.25,
-      "p95Ms": 35.79,
-      "maxMs": 35.89,
-      "minMs": 22.05,
-      "wallMs": 35.65,
+      "firstDbRequestMs": 17.59,
+      "p50Ms": 27.17,
+      "p95Ms": 30.86,
+      "maxMs": 31,
+      "minMs": 17.59,
+      "wallMs": 33.18,
       "errors": 0,
       "payloadConsistent": true,
       "sourcesBreakdown": {
-        "db-lock-winner": 1,
-        "cache-after-wait": 49
+        "cache-after-wait": 49,
+        "db-lock-winner": 1
       },
       "requests": [
         {
           "reqId": 1,
           "instanceId": "app-1",
           "status": 200,
-          "source": "db-lock-winner",
-          "dbQueries": 1,
+          "source": "cache-after-wait",
+          "dbQueries": 0,
           "redisOps": 5,
-          "polls": 0,
-          "clientMs": 22.05,
-          "serverMs": 17.199
+          "polls": 2,
+          "clientMs": 24.98,
+          "serverMs": 22.024
         },
         {
           "reqId": 2,
           "instanceId": "app-2",
           "status": 200,
-          "source": "cache-after-wait",
-          "dbQueries": 0,
+          "source": "db-lock-winner",
+          "dbQueries": 1,
           "redisOps": 5,
-          "polls": 2,
-          "clientMs": 35.04,
-          "serverMs": 25.695
+          "polls": 0,
+          "clientMs": 17.59,
+          "serverMs": 14.923
         },
         {
           "reqId": 3,
@@ -680,8 +680,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 30.81,
-          "serverMs": 24.554
+          "clientMs": 24.89,
+          "serverMs": 22.007
         },
         {
           "reqId": 4,
@@ -691,8 +691,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35,
-          "serverMs": 25.662
+          "clientMs": 29.26,
+          "serverMs": 24.653
         },
         {
           "reqId": 5,
@@ -702,8 +702,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 30.87,
-          "serverMs": 24.647
+          "clientMs": 24.96,
+          "serverMs": 22.013
         },
         {
           "reqId": 6,
@@ -713,8 +713,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.03,
-          "serverMs": 25.64
+          "clientMs": 29.34,
+          "serverMs": 24.704
         },
         {
           "reqId": 7,
@@ -724,8 +724,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 30.94,
-          "serverMs": 24.651
+          "clientMs": 25.04,
+          "serverMs": 22.014
         },
         {
           "reqId": 8,
@@ -735,8 +735,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.08,
-          "serverMs": 25.62
+          "clientMs": 29.38,
+          "serverMs": 24.712
         },
         {
           "reqId": 9,
@@ -746,8 +746,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 30.98,
-          "serverMs": 24.637
+          "clientMs": 25.08,
+          "serverMs": 22.015
         },
         {
           "reqId": 10,
@@ -757,8 +757,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.11,
-          "serverMs": 25.595
+          "clientMs": 29.45,
+          "serverMs": 24.719
         },
         {
           "reqId": 11,
@@ -768,8 +768,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31,
-          "serverMs": 24.613
+          "clientMs": 25.24,
+          "serverMs": 22.688
         },
         {
           "reqId": 12,
@@ -779,8 +779,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.18,
-          "serverMs": 25.55
+          "clientMs": 29.55,
+          "serverMs": 24.635
         },
         {
           "reqId": 13,
@@ -790,8 +790,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.06,
-          "serverMs": 24.579
+          "clientMs": 25.33,
+          "serverMs": 22.669
         },
         {
           "reqId": 14,
@@ -801,8 +801,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.21,
-          "serverMs": 25.536
+          "clientMs": 29.6,
+          "serverMs": 24.452
         },
         {
           "reqId": 15,
@@ -812,8 +812,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.08,
-          "serverMs": 24.563
+          "clientMs": 25.4,
+          "serverMs": 22.59
         },
         {
           "reqId": 16,
@@ -823,8 +823,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.23,
-          "serverMs": 25.51
+          "clientMs": 29.66,
+          "serverMs": 24.418
         },
         {
           "reqId": 17,
@@ -834,8 +834,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.09,
-          "serverMs": 24.516
+          "clientMs": 25.49,
+          "serverMs": 22.593
         },
         {
           "reqId": 18,
@@ -845,8 +845,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.25,
-          "serverMs": 25.446
+          "clientMs": 29.7,
+          "serverMs": 24.332
         },
         {
           "reqId": 19,
@@ -856,8 +856,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.1,
-          "serverMs": 24.462
+          "clientMs": 25.59,
+          "serverMs": 22.538
         },
         {
           "reqId": 20,
@@ -867,8 +867,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.29,
-          "serverMs": 25.411
+          "clientMs": 29.77,
+          "serverMs": 24.306
         },
         {
           "reqId": 21,
@@ -878,8 +878,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.19,
-          "serverMs": 24.445
+          "clientMs": 25.79,
+          "serverMs": 22.562
         },
         {
           "reqId": 22,
@@ -889,8 +889,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.33,
-          "serverMs": 25.389
+          "clientMs": 29.8,
+          "serverMs": 24.327
         },
         {
           "reqId": 23,
@@ -900,8 +900,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.22,
-          "serverMs": 24.429
+          "clientMs": 25.89,
+          "serverMs": 22.607
         },
         {
           "reqId": 24,
@@ -911,8 +911,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.33,
-          "serverMs": 25.37
+          "clientMs": 29.85,
+          "serverMs": 24.33
         },
         {
           "reqId": 25,
@@ -922,8 +922,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.23,
-          "serverMs": 24.409
+          "clientMs": 25.96,
+          "serverMs": 22.625
         },
         {
           "reqId": 26,
@@ -933,8 +933,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.36,
-          "serverMs": 25.332
+          "clientMs": 29.91,
+          "serverMs": 24.382
         },
         {
           "reqId": 27,
@@ -944,8 +944,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.33,
-          "serverMs": 24.373
+          "clientMs": 26.02,
+          "serverMs": 22.642
         },
         {
           "reqId": 28,
@@ -955,8 +955,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.41,
-          "serverMs": 25.299
+          "clientMs": 29.97,
+          "serverMs": 24.394
         },
         {
           "reqId": 29,
@@ -966,8 +966,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.38,
-          "serverMs": 24.341
+          "clientMs": 26.08,
+          "serverMs": 22.653
         },
         {
           "reqId": 30,
@@ -977,8 +977,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.46,
-          "serverMs": 25.274
+          "clientMs": 30.02,
+          "serverMs": 24.346
         },
         {
           "reqId": 31,
@@ -988,8 +988,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.42,
-          "serverMs": 24.31
+          "clientMs": 26.19,
+          "serverMs": 22.647
         },
         {
           "reqId": 32,
@@ -999,8 +999,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.48,
-          "serverMs": 25.21
+          "clientMs": 30.07,
+          "serverMs": 24.289
         },
         {
           "reqId": 33,
@@ -1010,8 +1010,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.44,
-          "serverMs": 24.246
+          "clientMs": 26.32,
+          "serverMs": 22.585
         },
         {
           "reqId": 34,
@@ -1021,8 +1021,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.46,
-          "serverMs": 25.173
+          "clientMs": 30.13,
+          "serverMs": 24.11
         },
         {
           "reqId": 35,
@@ -1032,8 +1032,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.46,
-          "serverMs": 24.223
+          "clientMs": 26.43,
+          "serverMs": 22.437
         },
         {
           "reqId": 36,
@@ -1043,8 +1043,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.49,
-          "serverMs": 25.151
+          "clientMs": 30.2,
+          "serverMs": 24.082
         },
         {
           "reqId": 37,
@@ -1054,8 +1054,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.67,
-          "serverMs": 24.206
+          "clientMs": 26.53,
+          "serverMs": 22.451
         },
         {
           "reqId": 38,
@@ -1065,8 +1065,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.53,
-          "serverMs": 25.116
+          "clientMs": 30.26,
+          "serverMs": 24.081
         },
         {
           "reqId": 39,
@@ -1076,8 +1076,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.84,
-          "serverMs": 24.173
+          "clientMs": 26.65,
+          "serverMs": 22.476
         },
         {
           "reqId": 40,
@@ -1087,8 +1087,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.54,
-          "serverMs": 25.096
+          "clientMs": 30.33,
+          "serverMs": 24.106
         },
         {
           "reqId": 41,
@@ -1098,8 +1098,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 31.96,
-          "serverMs": 24.156
+          "clientMs": 26.79,
+          "serverMs": 22.492
         },
         {
           "reqId": 42,
@@ -1109,8 +1109,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.86,
-          "serverMs": 25.073
+          "clientMs": 30.71,
+          "serverMs": 24.136
         },
         {
           "reqId": 43,
@@ -1120,8 +1120,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 32.08,
-          "serverMs": 24.122
+          "clientMs": 26.9,
+          "serverMs": 22.459
         },
         {
           "reqId": 44,
@@ -1131,8 +1131,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.89,
-          "serverMs": 25.039
+          "clientMs": 30.79,
+          "serverMs": 24.171
         },
         {
           "reqId": 45,
@@ -1142,8 +1142,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 32.1,
-          "serverMs": 24.083
+          "clientMs": 27.04,
+          "serverMs": 22.434
         },
         {
           "reqId": 46,
@@ -1153,8 +1153,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.79,
-          "serverMs": 25.004
+          "clientMs": 30.86,
+          "serverMs": 24.174
         },
         {
           "reqId": 47,
@@ -1164,8 +1164,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 32.18,
-          "serverMs": 24.061
+          "clientMs": 27.17,
+          "serverMs": 22.431
         },
         {
           "reqId": 48,
@@ -1175,8 +1175,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.76,
-          "serverMs": 24.975
+          "clientMs": 30.93,
+          "serverMs": 24.195
         },
         {
           "reqId": 49,
@@ -1186,8 +1186,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 32.25,
-          "serverMs": 24.039
+          "clientMs": 27.32,
+          "serverMs": 22.448
         },
         {
           "reqId": 50,
@@ -1197,8 +1197,8 @@
           "dbQueries": 0,
           "redisOps": 5,
           "polls": 2,
-          "clientMs": 35.74,
-          "serverMs": 24.95
+          "clientMs": 31,
+          "serverMs": 24.081
         }
       ]
     }
@@ -1209,11 +1209,11 @@
     "concurrency": 50,
     "dbQueriesApp": 1,
     "dbQueriesPg": 1,
-    "p50Ms": 527.97,
-    "p95Ms": 529.23,
-    "maxMs": 531.48,
-    "minMs": 517,
-    "wallMs": 529.96,
+    "p50Ms": 523.53,
+    "p95Ms": 533.44,
+    "maxMs": 533.62,
+    "minMs": 519.82,
+    "wallMs": 534.03,
     "errors": 0,
     "sourcesBreakdown": {
       "cache-after-wait": 49,
@@ -1226,21 +1226,21 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 95,
-        "polls": 47,
-        "clientMs": 527.84,
-        "serverMs": 521.161
+        "redisOps": 99,
+        "polls": 49,
+        "clientMs": 533.62,
+        "serverMs": 527.603
       },
       {
         "reqId": 2,
         "instanceId": "app-2",
         "status": 200,
-        "source": "cache-after-wait",
-        "dbQueries": 0,
-        "redisOps": 93,
+        "source": "db-lock-winner",
+        "dbQueries": 1,
+        "redisOps": 97,
         "polls": 46,
-        "clientMs": 527.97,
-        "serverMs": 521.352
+        "clientMs": 523.53,
+        "serverMs": 516.938
       },
       {
         "reqId": 3,
@@ -1248,10 +1248,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 95,
-        "polls": 47,
-        "clientMs": 531.48,
-        "serverMs": 528.318
+        "redisOps": 99,
+        "polls": 49,
+        "clientMs": 533.47,
+        "serverMs": 527.393
       },
       {
         "reqId": 4,
@@ -1259,21 +1259,21 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528,
-        "serverMs": 521.305
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 519.82,
+        "serverMs": 515.751
       },
       {
         "reqId": 5,
         "instanceId": "app-1",
         "status": 200,
-        "source": "db-lock-winner",
-        "dbQueries": 1,
-        "redisOps": 93,
-        "polls": 44,
-        "clientMs": 517,
-        "serverMs": 513.731
+        "source": "cache-after-wait",
+        "dbQueries": 0,
+        "redisOps": 99,
+        "polls": 49,
+        "clientMs": 533.44,
+        "serverMs": 527.345
       },
       {
         "reqId": 6,
@@ -1281,10 +1281,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.05,
-        "serverMs": 521.279
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 519.96,
+        "serverMs": 515.732
       },
       {
         "reqId": 7,
@@ -1292,10 +1292,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525,
-        "serverMs": 520.05
+        "redisOps": 99,
+        "polls": 49,
+        "clientMs": 533.43,
+        "serverMs": 527.328
       },
       {
         "reqId": 8,
@@ -1303,10 +1303,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.1,
-        "serverMs": 521.253
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.08,
+        "serverMs": 515.798
       },
       {
         "reqId": 9,
@@ -1314,10 +1314,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.09,
-        "serverMs": 520.088
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 529.96,
+        "serverMs": 525.966
       },
       {
         "reqId": 10,
@@ -1325,10 +1325,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.14,
-        "serverMs": 521.227
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.1,
+        "serverMs": 515.819
       },
       {
         "reqId": 11,
@@ -1336,10 +1336,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.13,
-        "serverMs": 520.117
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.08,
+        "serverMs": 525.977
       },
       {
         "reqId": 12,
@@ -1347,10 +1347,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.18,
-        "serverMs": 521.201
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.07,
+        "serverMs": 515.801
       },
       {
         "reqId": 13,
@@ -1358,10 +1358,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.19,
-        "serverMs": 520.084
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.12,
+        "serverMs": 525.938
       },
       {
         "reqId": 14,
@@ -1369,10 +1369,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.29,
-        "serverMs": 521.125
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.07,
+        "serverMs": 515.698
       },
       {
         "reqId": 15,
@@ -1380,10 +1380,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.25,
-        "serverMs": 520.046
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.17,
+        "serverMs": 525.716
       },
       {
         "reqId": 16,
@@ -1391,10 +1391,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.37,
-        "serverMs": 521.09
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.08,
+        "serverMs": 515.529
       },
       {
         "reqId": 17,
@@ -1402,10 +1402,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.31,
-        "serverMs": 520.033
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.24,
+        "serverMs": 525.658
       },
       {
         "reqId": 18,
@@ -1413,10 +1413,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.44,
-        "serverMs": 521.065
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.1,
+        "serverMs": 515.509
       },
       {
         "reqId": 19,
@@ -1424,10 +1424,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.37,
-        "serverMs": 520.024
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.29,
+        "serverMs": 525.647
       },
       {
         "reqId": 20,
@@ -1435,10 +1435,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.49,
-        "serverMs": 521.042
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.13,
+        "serverMs": 515.506
       },
       {
         "reqId": 21,
@@ -1446,10 +1446,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.4,
-        "serverMs": 520.015
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.32,
+        "serverMs": 525.624
       },
       {
         "reqId": 22,
@@ -1457,10 +1457,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.53,
-        "serverMs": 521.029
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.13,
+        "serverMs": 515.512
       },
       {
         "reqId": 23,
@@ -1468,10 +1468,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.47,
-        "serverMs": 520.021
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.32,
+        "serverMs": 525.571
       },
       {
         "reqId": 24,
@@ -1479,10 +1479,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.59,
-        "serverMs": 521.01
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.14,
+        "serverMs": 515.513
       },
       {
         "reqId": 25,
@@ -1490,10 +1490,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.52,
-        "serverMs": 520.017
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.33,
+        "serverMs": 525.576
       },
       {
         "reqId": 26,
@@ -1501,10 +1501,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.65,
-        "serverMs": 520.987
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.14,
+        "serverMs": 515.512
       },
       {
         "reqId": 27,
@@ -1512,10 +1512,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.57,
-        "serverMs": 520.011
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.32,
+        "serverMs": 525.582
       },
       {
         "reqId": 28,
@@ -1523,10 +1523,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.71,
-        "serverMs": 520.963
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.16,
+        "serverMs": 515.495
       },
       {
         "reqId": 29,
@@ -1534,10 +1534,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.62,
-        "serverMs": 519.969
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.33,
+        "serverMs": 525.593
       },
       {
         "reqId": 30,
@@ -1545,10 +1545,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.77,
-        "serverMs": 520.903
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.16,
+        "serverMs": 515.487
       },
       {
         "reqId": 31,
@@ -1556,10 +1556,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.68,
-        "serverMs": 519.963
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.32,
+        "serverMs": 525.606
       },
       {
         "reqId": 32,
@@ -1567,10 +1567,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.82,
-        "serverMs": 520.885
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.16,
+        "serverMs": 515.484
       },
       {
         "reqId": 33,
@@ -1578,10 +1578,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.73,
-        "serverMs": 519.955
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.39,
+        "serverMs": 525.636
       },
       {
         "reqId": 34,
@@ -1589,10 +1589,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.87,
-        "serverMs": 520.862
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.16,
+        "serverMs": 515.482
       },
       {
         "reqId": 35,
@@ -1600,10 +1600,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.77,
-        "serverMs": 519.941
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.4,
+        "serverMs": 525.651
       },
       {
         "reqId": 36,
@@ -1611,10 +1611,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.93,
-        "serverMs": 520.865
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.17,
+        "serverMs": 515.474
       },
       {
         "reqId": 37,
@@ -1622,10 +1622,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.83,
-        "serverMs": 519.93
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.4,
+        "serverMs": 525.665
       },
       {
         "reqId": 38,
@@ -1633,10 +1633,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 528.98,
-        "serverMs": 520.836
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.17,
+        "serverMs": 515.42
       },
       {
         "reqId": 39,
@@ -1644,10 +1644,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.87,
-        "serverMs": 519.906
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.4,
+        "serverMs": 525.676
       },
       {
         "reqId": 40,
@@ -1655,10 +1655,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 529.02,
-        "serverMs": 520.805
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.22,
+        "serverMs": 515.404
       },
       {
         "reqId": 41,
@@ -1666,10 +1666,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.89,
-        "serverMs": 519.878
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.39,
+        "serverMs": 525.668
       },
       {
         "reqId": 42,
@@ -1677,10 +1677,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 529.05,
-        "serverMs": 520.769
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.28,
+        "serverMs": 515.379
       },
       {
         "reqId": 43,
@@ -1688,10 +1688,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.93,
-        "serverMs": 519.857
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.37,
+        "serverMs": 525.745
       },
       {
         "reqId": 44,
@@ -1699,10 +1699,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 529.1,
-        "serverMs": 520.736
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.33,
+        "serverMs": 515.37
       },
       {
         "reqId": 45,
@@ -1710,10 +1710,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 525.97,
-        "serverMs": 519.844
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.36,
+        "serverMs": 525.765
       },
       {
         "reqId": 46,
@@ -1721,10 +1721,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 529.14,
-        "serverMs": 520.714
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.35,
+        "serverMs": 515.366
       },
       {
         "reqId": 47,
@@ -1732,10 +1732,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 526.03,
-        "serverMs": 519.827
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.33,
+        "serverMs": 525.784
       },
       {
         "reqId": 48,
@@ -1743,10 +1743,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 529.23,
-        "serverMs": 520.679
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.32,
+        "serverMs": 515.363
       },
       {
         "reqId": 49,
@@ -1754,10 +1754,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 526.12,
-        "serverMs": 519.81
+        "redisOps": 97,
+        "polls": 48,
+        "clientMs": 530.32,
+        "serverMs": 525.802
       },
       {
         "reqId": 50,
@@ -1765,10 +1765,10 @@
         "status": 200,
         "source": "cache-after-wait",
         "dbQueries": 0,
-        "redisOps": 93,
-        "polls": 46,
-        "clientMs": 529.32,
-        "serverMs": 520.64
+        "redisOps": 95,
+        "polls": 47,
+        "clientMs": 520.32,
+        "serverMs": 515.348
       }
     ]
   }

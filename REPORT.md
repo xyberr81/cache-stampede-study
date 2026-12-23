@@ -1,4 +1,4 @@
-Repository: https://github.com/<TODO-your-username>/cache-stampede-study
+Repository: https://github.com/xyberr81/cache-stampede-study
 
 # Measuring a Redis Distributed Lock Against Cache Stampede on PostgreSQL
 

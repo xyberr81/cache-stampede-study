@@ -12,7 +12,7 @@ Ports used on `127.0.0.1`: `5439` (PostgreSQL), `6389` (Redis), `3101` and `3102
 ## Re-run from a fresh clone
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/xyberr81/cache-stampede-study.git
 cd cache-stampede-study
 docker compose up -d --wait
 npm install

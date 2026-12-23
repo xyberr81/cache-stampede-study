@@ -202,25 +202,26 @@ slide(
 
 # 7 -------------------------------------------------------------------------
 slide(
-    "Vì sao không mở khóa bằng DEL?",
+    "Mở khóa thế nào cho đúng?",
     dia(
         text(0, 62, "A", 44, 700) + text(0, 212, "B", 44, 700)
-        + seg(70, 0, 560, "A giữ khóa", "box") + seg(634, 0, 520, "query vẫn chưa xong", "f-line")
+        + seg(70, 0, 560, "request A giữ khóa", "box") + seg(634, 0, 520, "query vẫn chưa xong", "f-line")
         + f'<path class="ln-dim" d="M632 -20V300"/>' + text(632, 336, "hết 2000 ms, Redis tự xóa khóa", 32, 400, "middle", "dim")
-        + seg(700, 150, 540, "B giữ khóa", "box")
+        + seg(700, 150, 540, "request B giữ khóa", "box")
         + seg(1158, 0, 190, "DEL", "f-ac", "inv", 36) + arrow(1210, 100, 1210, 146, "ln-ac")
         + text(1270, 212, "xóa nhầm khóa của B", 38, 700, "start", "ac"),
         350,
     )
-    + """<div class="frag"><p class="cap" style="margin-bottom:18px">Script Lua chạy trong Redis: khóa còn đúng mã của mình thì mới xóa</p>
+    + """<div class="frag"><p class="cap" style="margin-bottom:18px">Cách đúng: gửi cho Redis một script Lua, khóa còn đúng mã của mình (ARGV[1]) thì mới xóa</p>
 <pre class="code">if redis.call("get", KEYS[1]) == <b>ARGV[1]</b> then
   return redis.call("del", KEYS[1])
 else return 0 end</pre></div>""",
-    """Giả sử request A chạy query lâu hơn 2 giây. Redis tự xóa khóa của A, và B lấy được khóa mới. Lúc này A mới xong và gọi DEL,
+    """Khóa chỉ là một key, nên muốn mở khóa thì xóa key đó đi. Redis có lệnh DEL để xóa key. Nhưng gọi thẳng DEL thì có lúc xóa nhầm.
+    Giả sử request A chạy query lâu hơn 2 giây. Redis tự xóa khóa của A, và B lấy được khóa mới. Lúc này A mới xong và gọi DEL,
     nó xóa luôn khóa của B, rồi request khác lại chui vào được.
     Bấm. Đây là lúc cần mã ngẫu nhiên. Tài liệu Redis dùng một đoạn Lua ngắn: đọc khóa, đúng mã của mình thì mới xóa.
     Redis chạy cả đoạn này một lần, không ai chen vào giữa được. Từ Redis 8.4 thì có sẵn lệnh DELEX làm việc này, tụi mình dùng bản 7.4 nên vẫn cần Lua.""",
-    pre="Query của A có thể chạy lâu hơn thời hạn của khóa",
+    pre="Khóa là một key, nên cách đơn giản nhất là xóa key đó bằng lệnh <code>DEL</code>",
     src="redis.io/docs/latest/develop/clients/patterns/distributed-locks (đọc 2026-12-23). Từ Redis 8.4 có lệnh DELEX thay cho script này",
 )
 

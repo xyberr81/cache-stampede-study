@@ -56,7 +56,7 @@
 
 **Kept:** TODO(student): what you kept after reviewing the 15-slide deck.
 
-**Changed:** Claude checked the measurement before the slides and found errors from the earlier session. The "two servers" were two listeners inside one Node process, shared with the load generator, which contradicted the slide saying they cannot see each other's RAM; each now runs in its own process. `REPORT.md` gave Linux 6.18.18 while the logs say 7.3.7, and 40,000 hot rows while the table has 44,000. The Docker image tags were not pinned. All 7 runs were measured again and every number replaced (p95 is now 135.86 to 28.14 ms).
+**Changed:** Claude checked the measurement before the slides and found errors from the earlier session. The "two servers" were two listeners inside one Node process, shared with the load generator, which contradicted the slide saying they cannot see each other's RAM; each now runs in its own process. `REPORT.md` gave Linux 6.18.18 while the logs say 7.3.7, and 40,000 hot rows while the table has 44,000. The Docker image tags were not pinned. All 7 runs were measured again and every number replaced (p95 is now 135.86 to 28.14 ms). I asked where `DEL` on slide 7 came from: the slide used it without saying that the lock is a key and `DEL` deletes a key, so the title, the first line and the script were rewritten.
 
 **Rejected:** Claude dropped the first 12-slide deck: text ran out of its boxes, slides were cut off at the edge and the script was 8:06. It also kept run 6's 746.68 ms outlier and explained it in `REPORT.md` instead of re-running until it disappeared. TODO(student): anything you cut during review.
 

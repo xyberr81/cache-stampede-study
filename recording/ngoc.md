@@ -20,6 +20,6 @@ Hai bên chỉ khác một chỗ: khi miss thì hỏi PostgreSQL luôn, hay lấ
 
 ## Slide 10
 
-Đây là demo chạy npm run demo, khoảng 15 giây. Một lệnh này chạy đủ 7 lần. Cột NO LOCK lần nào cũng 50 query, cột REDIS LOCK lần nào cũng đúng 1. Cột cuối là trường hợp server giữ khóa bị chết, lát nữa tụi mình quay lại. Bên dưới là trung vị của 7 lần, trong ngoặc là lần thấp nhất và cao nhất.
+Số trên slide là lần đo nhóm dùng trong báo cáo. Còn đây là clip mình chạy lại phép đo đó trên máy mình bằng lệnh npm run demo, chưa tới 20 giây, đủ 7 lần. Máy khác nên số mili giây cũng khác. Cột NO LOCK gần như lần nào cũng 50 query. Lần nào ít hơn là do vài request đọc Redis trễ, lúc đó đã có request khác ghi kết quả vào cache rồi. Còn cột REDIS LOCK thì lần nào cũng đúng 1. Cột cuối là trường hợp server giữ khóa bị chết, lát nữa tụi mình quay lại. Bên dưới là trung vị của 7 lần, trong ngoặc là lần thấp nhất và cao nhất.
 
 Còn khóa giúp được bao nhiêu và cái giá phải trả là gì, Huong sẽ trình bày.

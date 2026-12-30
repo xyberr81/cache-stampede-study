@@ -54,10 +54,27 @@
 
 **Asked for:** Slides, `slides.pdf` and a 3-speaker Vietnamese script (at most 8 minutes) built from `results/`. After the model change I told Claude it could use its own ideas.
 
-**Kept:** TODO(student): what you kept after reviewing the 15-slide deck.
+**Kept:** The 15-slide deck, `slides.pdf` and the 3-speaker script as Claude left them on 2026-12-23; we recorded the talk from that deck without changing a slide.
 
 **Changed:** Claude checked the measurement before the slides and found errors from the earlier session. The "two servers" were two listeners inside one Node process, shared with the load generator, which contradicted the slide saying they cannot see each other's RAM; each now runs in its own process. `REPORT.md` gave Linux 6.18.18 while the logs say 7.3.7, and 40,000 hot rows while the table has 44,000. The Docker image tags were not pinned. All 7 runs were measured again and every number replaced (p95 is now 135.86 to 28.14 ms). I asked where `DEL` on slide 7 came from: the slide used it without saying that the lock is a key and `DEL` deletes a key, so the title, the first line and the script were rewritten.
 
-**Rejected:** Claude dropped the first 12-slide deck: text ran out of its boxes, slides were cut off at the edge and the script was 8:06. It also kept run 6's 746.68 ms outlier and explained it in `REPORT.md` instead of re-running until it disappeared. TODO(student): anything you cut during review.
+**Rejected:** Claude dropped the first 12-slide deck: text ran out of its boxes, slides were cut off at the edge and the script was 8:06. It also kept run 6's 746.68 ms outlier and explained it in `REPORT.md` instead of re-running until it disappeared. We cut nothing from the deck during our own review.
 
-**By hand:** No file edits. TODO(student): recording the talk, pushing the repo, filing the red-team issue.
+**By hand:** No file edits. Each of us recorded our own part of the talk; we pushed the repo and will file the red-team issue once we are paired.
+
+---
+
+## 2026-12-23 to 2026-12-30 — Recording scripts and editing the talk video (Seminar)
+
+**Tool:** Claude Code (Opus 5.5), with ffmpeg and a local Whisper model (faster-whisper, `large-v3-turbo`) for transcription
+
+**Asked for:** What was left before submitting; a narration sheet per speaker; explanations of slide 12 ("lúc vắng") and of `PX`; Hương's part rewritten to sound natural while keeping English technical terms; then the three recordings (Bình's and Ngọc's screen recordings, Hương's three audio files) edited into one full-screen video with white, black-outlined Vietnamese subtitles.
+
+**Kept:** `recording/binh.md`, `recording/ngoc.md`, `recording/huong.md`; the edited video linked in `TALK.md` (7:52), its subtitles taken from what each of us actually said, with technical terms spelled correctly.
+
+**Changed:** Our recordings added up to about 13 minutes against the 8-minute limit. Claude first recommended re-recording; we chose to edit instead, so it cut repeated sentences and asides and sped the whole video up 1.25×. Claude got the cut list wrong the first time: it read the word numbering of the transcript one position off, so several cuts landed one word early or late ("mình là Bình" lost "là Bình", "xử lý ra sao?" lost "sao?"). It caught this by transcribing the finished video again and comparing it with the subtitles, fixed every cue boundary and rendered again; we had already uploaded the first version and replaced it with the fixed one. The first subtitle style (Inter, bold, thick outline) made letters run together at full resolution; it compared four styles on a frame and switched to Arimo. Whisper also skipped an 11-second passage of Hương's audio in the check; Claude compared the waveform and loudness with the surrounding speech before deciding the audio was fine and the transcriber had failed.
+
+**Rejected:** Re-recording (not enough time before the deadline); a speed-up above 1.25×; the first upload of the video (cut errors above). The demo clip in Ngọc's part was run on a different machine and gives wider latencies than our reported runs; we kept it and say so in `SELF_ASSESSMENT_REPORT.md` instead of replacing it with our own run.
+
+**By hand:** Recorded our parts, reviewed the edited video, uploaded it to YouTube and chose the claimed marks.
+

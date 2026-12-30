@@ -1,21 +1,21 @@
-# Huong (slide 11–15, khoảng 2:35)
+# Huong (slide 11–15, khoảng 2:45)
 
 ## Slide 11
 
-Mình là Huong. Đặt hai bên cạnh nhau, cùng thang thời gian. Bên phải chỉ còn một thanh cam: một query. 49 request kia phải chờ, nhưng vẫn xong sớm hơn nhiều, vì query duy nhất đó không phải tranh PostgreSQL với ai. p95 giảm từ khoảng 136 xuống 28 mili giây, gần 5 lần. Vậy trong lúc đông, khóa không làm chậm mà còn nhanh hơn. Thế cái giá nằm ở đâu?
+Mình là Huong, mình sẽ nói phần kết quả. Ở đây tụi mình đặt hai lần chạy cạnh nhau, chung một trục thời gian. Các bạn thấy bên phải chỉ còn đúng một thanh màu cam, tức là chỉ có một query. 49 request còn lại phải chờ, nhưng lại xong sớm hơn nhiều, vì query duy nhất đó không phải giành connection PostgreSQL với ai. p95 giảm từ khoảng 136 xuống còn 28 mili giây, nhanh gần 5 lần. Nghĩa là lúc traffic cao, có lock không chậm hơn mà còn nhanh hơn. Vậy trade-off nằm ở đâu?
 
 ## Slide 12
 
-Cái giá đầu tiên là lúc vắng, chỉ có một request miss. Có khóa thì phải lấy khóa, đọc lại cache phòng khi người trước vừa ghi xong, rồi mở khóa bằng EVAL, tức là đoạn Lua lúc nãy. Thêm ba lệnh. Trung vị chỉ chậm hơn 0.7 mili giây, nằm trong khoảng dao động giữa các lần chạy. Nhưng đó là vì Redis nằm cùng máy. Ở máy khác thì cộng thêm ba lượt đi về.
+Cái giá thứ nhất là lúc ít người truy cập, key hết hạn nhưng chỉ có đúng một request tới. Có lock thì request đó phải làm thêm ba bước: acquire lock, đọc lại cache phòng khi request trước vừa ghi xong, rồi release lock bằng EVAL, chính là đoạn Lua script lúc nãy. Tức là thêm ba lệnh Redis. Tính theo median thì chỉ chậm hơn 0.7 mili giây, còn nhỏ hơn độ dao động giữa các lần chạy. Nhưng đó là vì Redis chạy trên localhost. Nếu Redis nằm ở máy khác, thì mỗi lệnh lại tốn thêm một network round-trip.
 
 ## Slide 13
 
-Cái giá thứ hai lớn hơn. Tụi mình giả lập một server lấy khóa xong thì chết, khóa có hạn 500 mili giây. Không ai mở khóa, nên cả 50 request đứng chờ tới khi khóa tự hết hạn. Sau đó một request lấy khóa mới, gửi một query, và mọi thứ chạy lại, không có lỗi nào. Nhưng p95 là khoảng 533 mili giây, chậm gần 4 lần so với không khóa. Có một lần đo lên tới 747, vì phía gửi request nhận trả lời trễ, server vẫn xong ở khoảng 527. Nếu để hạn 10 giây thì người dùng chờ 10 giây.
+Cái giá thứ hai thì lớn hơn nhiều. Tụi mình giả lập một lock holder, tức là server vừa acquire lock xong thì bị crash, lock có TTL 500 mili giây. Không còn ai release lock, nên cả 50 request phải đứng chờ tới khi lock tự expire. Sau đó một request acquire được lock mới, gửi một query, và mọi thứ chạy lại bình thường, không có error nào. Nhưng p95 lên tới khoảng 533 mili giây, chậm gần 4 lần so với không dùng lock. Có một lần đo lên tới 747, nhưng đó là do phía client nhận response trễ, còn server vẫn xử lý xong ở khoảng 527. Và nếu đặt lock TTL là 10 giây, thì user sẽ phải chờ 10 giây.
 
 ## Slide 14
 
-Vậy khi nào nên dùng? Khi có nhiều server, key nóng và query nặng. Nhớ đặt PX dài hơn query chậm nhất một chút thôi, vì đó là thời gian mọi người phải chờ nếu server chết. Nếu chỉ có một vài server thì gom trong RAM là đủ. Query nhẹ thì khỏi cần khóa. Còn nếu dữ liệu cũ vài giây vẫn dùng được, thì trả bản cũ rồi làm mới phía sau, không ai phải chờ. Hai cách này tụi mình không đo, chỉ suy ra từ cách chúng hoạt động.
+Vậy khi nào thì nên dùng Redis lock? Khi hệ thống có nhiều server, có hot key, và query nặng. Lúc đặt PX, tức là TTL của lock, thì chỉ nên dài hơn query chậm nhất một chút, vì đó cũng là thời gian mọi người phải chờ nếu lock holder bị crash. Nếu chỉ có vài server, thì gom request ngay trong process, kiểu singleflight, là đủ. Query nhẹ thì không cần lock. Còn nếu data cũ vài giây vẫn chấp nhận được, thì dùng stale-while-revalidate: trả data cũ trước rồi refresh ở background, như vậy không ai phải chờ. Hai cách này tụi mình chưa đo, chỉ suy ra từ cách chúng hoạt động.
 
 ## Slide 15
 
-Trả lời câu hỏi đầu bài: khóa Redis giảm từ 50 query còn 1, và p95 từ khoảng 136 xuống 28 mili giây. Đổi lại, nếu server giữ khóa chết thì mọi người chờ hết hạn khóa. Kết quả này đo trên một máy, một Redis, và 50 request tới cùng lúc. Qua mạng thật thì số mili giây sẽ khác. Code và log nằm trong repo, chạy một lệnh là đo lại được. Cảm ơn mọi người.
+Quay lại câu hỏi ban đầu: Redis lock giảm số query từ 50 xuống còn 1, và p95 từ khoảng 136 xuống 28 mili giây. Đổi lại, nếu lock holder bị crash, thì mọi người phải chờ tới khi lock expire. Kết quả này đo trên một máy, một Redis instance, với 50 request tới cùng lúc, nên khi chạy qua network thật thì số mili giây sẽ khác. Toàn bộ code và log đều có trong repo, chỉ cần chạy một lệnh là đo lại được. Cảm ơn mọi người đã lắng nghe.

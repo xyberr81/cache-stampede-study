@@ -4,7 +4,7 @@
 - **Topic:** C5 — Multi-layer caching and cache stampede (Redis distributed lock vs. plain cache-aside)
 - **Length:** 7:52 (limit 8:00), in Vietnamese, burned-in Vietnamese subtitles
 - **Slides:** `slides.pdf` (source in `slides/`)
-- **Speaker script:** `slides/script.md`; the narration each member recorded is in `recording/`
+- **Speaker script:** `slides/script.md`
 
 ## Who presents what
 

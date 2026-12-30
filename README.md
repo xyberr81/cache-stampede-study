@@ -49,7 +49,7 @@ docker compose down -v
 - `src/measure.mjs` — measurement runner and statistics aggregator
 - `results/` — raw logs from all 7 reported runs (`run-1.json` … `run-7.json`), `summary.json`, and `latest.txt`
 - `REPORT.md` — study report (≤ 3 pages)
-- `slides.pdf` — presentation slides. `slides/deck.py` builds them from `results/`; `slides/verify.py` renders and checks them
+- `slides.pdf` — presentation slides
 - `TALK.md` — link to the recorded talk
 - `AI-LOG.md` — log of AI assistant usage and checks
 - `SELF_ASSESSMENT_REPORT.md` — rubric self-assessment
